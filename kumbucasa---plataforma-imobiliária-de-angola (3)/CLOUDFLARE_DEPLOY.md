@@ -1,50 +1,56 @@
-# Guia de Hospedagem na Cloudflare — KumbuCasa Angola
+# Hospedagem do KumbuCasa na Cloudflare Pages
 
-Na interface atual da Cloudflare (**Workers & Pages → Create**), o ecrã principal cria um **Cloudflare Worker** (por isso não aparece o campo `Build output directory` — essa opção só existe no modo clássico *Pages*, no link discreto ao fundo da página *"Looking to deploy Pages?"*).
+## Estrutura do repositório
 
-O projeto já está **100% configurado para ambos os modos**, sendo o modo **Workers (padrão)** o mais direto porque `wrangler.toml` já aponta automaticamente para `./dist`.
+O código da aplicação não está na raiz do repositório. Está dentro desta pasta:
 
----
+`kumbucasa---plataforma-imobiliária-de-angola (3)/`
 
-## Opção 1 — Fluxo Padrão no Painel da Cloudflare (Workers — Recomendado)
+Por isso, ao ligar o GitHub à Cloudflare Pages, é obrigatório configurar essa pasta como **Root directory**. Não deixe a raiz como `/`.
 
-Quando conectar o seu repositório GitHub em **Workers & Pages → Create → Import a repository**, preencha apenas:
+## Configuração na Cloudflare Pages
 
-- **Build command**: `npm run build`
-- **Deploy command**: `npx wrangler deploy`
-- **Root directory**: *(deixar vazio / `/`)`
+Em **Workers & Pages → Create application → Pages → Connect to Git** (os nomes podem variar):
 
-> Não precisa de procurar `Build output directory` — o ficheiro `wrangler.toml` já define `directory = "./dist"` e `not_found_handling = "single-page-application"`.
+- **Repository:** `gomesmarceloantonio4-glitch/KumbuCasa`
+- **Production branch:** `main`
+- **Root directory (path):** `kumbucasa---plataforma-imobiliária-de-angola (3)`
+- **Framework preset:** `Vite`
+- **Build command:** `npm run build`
+- **Build output directory:** `dist`
 
-Em **Variables and Secrets** (Build / Runtime), adicione:
-- `NODE_VERSION` = `22`
-- `VITE_SUPABASE_URL` = `https://fsxfvcpbkhvewfefgliq.supabase.co`
-- `VITE_SUPABASE_ANON_KEY` = `sb_publishable_wPyZBlACYAtObkZzyb0GUg_yGX5u25R`
-- `GEMINI_API_KEY` = *(opcional, tipo Secret, para IA no `/api/gemini`)*
+A aplicação usa Vite + React. O comando de build cria a pasta `dist` dentro da pasta do projeto.
 
----
+## Variáveis de ambiente
 
-## Opção 2 — Se preferir usar Cloudflare Pages (modo clássico)
+Em **Settings → Environment variables**, configure para Production e Preview:
 
-1. Na página **Workers & Pages → Create**, role até ao fundo e clique no link **"Looking to deploy Pages? Get started"** (ou **"Pages"**).
-2. Nesse ecrã sim aparecerá o campo **Build output directory**:
-   - **Framework preset**: `Vite`
-   - **Build command**: `npm run build`
-   - **Build output directory**: `dist`
+- `VITE_SUPABASE_URL` — URL do projeto Supabase.
+- `VITE_SUPABASE_ANON_KEY` — chave pública/publishable do Supabase.
+- `GEMINI_API_KEY` — apenas se as funções de servidor/IA do projeto a utilizarem; guardar como Secret e nunca colocar no código do navegador.
 
-*(Nota: no modo Pages, se usar o painel clássico, remova ou ignore o `[assets]`/`main` do `wrangler.toml` — ou prefira a Opção 1 que já funciona sem alterações.)*
+As variáveis com prefixo `VITE_` são incorporadas no bundle do navegador. Use nelas apenas valores destinados a ser públicos, como a chave publishable/anon do Supabase. Nunca coloque a `service_role` key ou outras credenciais privadas numa variável `VITE_`.
 
----
+## Deploy pelo terminal (alternativa)
 
-## Opção 3 — Deploy Direto via Terminal
+Abra o terminal dentro da pasta do projeto (a pasta que contém `package.json`) e execute:
 
 ```bash
+npm install
+npm run build
 npx wrangler login
-npm run cf:deploy
+npx wrangler pages deploy dist --project-name=kumbucasa
 ```
 
----
+Se o projeto Pages ainda não existir, crie-o primeiro no painel Cloudflare Pages ou use o comando de criação indicado pelo Wrangler.
 
-## Após o Deploy
-1. Aceda a `https://SEU-SUBDOMINIO.workers.dev/api/health` para confirmar que o servidor Edge está ativo.
-2. No painel do **Supabase → Authentication → URL Configuration**, adicione o URL final da Cloudflare (`https://kumbucasa-angola.<seu-subdominio>.workers.dev`) em **Site URL** e **Redirect URLs**.
+## Verificação depois da publicação
+
+1. Abra o URL `*.pages.dev` criado pela Cloudflare.
+2. Teste a página inicial, navegação, registo e login.
+3. Em Supabase → Authentication → URL Configuration, confirme o Site URL e adicione o domínio publicado em Redirect URLs.
+4. Se usar domínio próprio, adicione também esse domínio e teste novamente.
+
+## Atenção: ficheiro de verificação do Google
+
+O ficheiro `google4a8b5b15cfec18d0.html` está atualmente na raiz do repositório, fora da pasta da aplicação. Para a Cloudflare o publicar, coloque-o em `public/google4a8b5b15cfec18d0.html` dentro da pasta do projeto. Assim será copiado para a raiz do site durante o build e ficará acessível pelo URL correspondente.
