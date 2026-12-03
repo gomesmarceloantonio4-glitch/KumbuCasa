@@ -16,7 +16,8 @@ import {
   Phone,
   Calendar,
   CheckCircle2,
-  Clock
+  Clock,
+  Star
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { Property, Favorite, PropertyStatus, PropertyLead } from '../../types';
@@ -118,6 +119,33 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
   const handleLeadStatus = async (leadId: string, status: PropertyLead['status']) => {
     await updateLeadStatus(leadId, status);
     setLeads((prev) => prev.map((l) => (l.id === leadId ? { ...l, status } : l)));
+  };
+
+  const handleRequestFeatured = (property: Property) => {
+    const message = [
+      'Olá, equipa KumbuCasa! Quero solicitar o destaque do meu imóvel na plataforma.',
+      '',
+      'DADOS DO IMÓVEL',
+      `Título: ${property.title}`,
+      `Tipo: ${property.propertyType}`,
+      `Negócio: ${property.businessType}`,
+      `Preço: ${formatAOA(property.price, property.businessType)}`,
+      `Localização: ${property.neighborhood}, ${property.municipality}, ${property.province}`,
+      `Quartos: ${property.bedrooms} | Casas de banho: ${property.bathrooms}`,
+      `Área: ${property.area} m²`,
+      `Características: ${property.features?.join(', ') || 'Não indicadas'}`,
+      `Descrição: ${property.description}`,
+      `ID do anúncio: ${property.id}`,
+      '',
+      'DADOS DO PROPRIETÁRIO',
+      `Nome: ${profile?.displayName || user?.displayName || property.ownerName}`,
+      `E-mail: ${user?.email || property.ownerEmail}`,
+      `Telefone: ${profile?.phoneNumber || property.ownerPhone}`,
+      '',
+      'Por favor, informem-me sobre as condições, os preços e os próximos passos para destacar este imóvel. Obrigado(a)!'
+    ].join('\\n');
+    const whatsappUrl = `https://wa.me/244952164306?text=${encodeURIComponent(message)}`;
+    window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
   };
 
   const totalViews = userProperties.reduce((acc, p) => acc + (p.viewsCount || 0), 0);
@@ -310,6 +338,15 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
                           title="Visualizar página"
                         >
                           <ExternalLink className="w-4 h-4" />
+                        </button>
+
+                        <button
+                          onClick={() => handleRequestFeatured(prop)}
+                          className="px-2.5 py-1.5 text-[11px] font-bold bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 rounded-lg flex items-center gap-1.5 transition-colors"
+                          title="Solicitar destaque deste imóvel pelo WhatsApp"
+                        >
+                          <Star className="w-3.5 h-3.5" />
+                          Destacar imóvel
                         </button>
 
                         {prop.status === 'published' ? (
