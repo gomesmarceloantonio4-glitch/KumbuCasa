@@ -302,16 +302,6 @@ function MainApp() {
               }}
             />
 
-            {/* Category Highlights */}
-            <CategorySlider
-              selectedCategory={filters.propertyType}
-              onSelectCategory={(type) => {
-                setFilters((prev) => ({ ...prev, propertyType: type }));
-                setCurrentView('search');
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-              }}
-            />
-
             {/* Featured Properties Section */}
             {featuredProperties.length > 0 && (
               <section className="py-16 bg-zinc-50 border-y border-zinc-200/60">
@@ -351,6 +341,16 @@ function MainApp() {
                 </div>
               </section>
             )}
+
+            {/* Category Highlights */}
+            <CategorySlider
+              selectedCategory={filters.propertyType}
+              onSelectCategory={(type) => {
+                setFilters((prev) => ({ ...prev, propertyType: type }));
+                setCurrentView('search');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+            />
 
             {/* Popular Locations in Angola */}
             <PopularLocations
