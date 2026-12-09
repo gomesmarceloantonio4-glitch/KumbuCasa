@@ -267,7 +267,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onNavigateHome, onLoginSuc
       <div className="max-w-6xl w-full mx-auto bg-white rounded-3xl shadow-xl border border-zinc-200/80 overflow-hidden grid grid-cols-1 lg:grid-cols-12 min-h-[620px]">
         
         {/* Left Column: Brand Story & Real Estate Highlights */}
-        <div className="lg:col-span-5 bg-gradient-to-br from-emerald-950 via-emerald-900 to-teal-950 p-8 sm:p-12 text-white flex flex-col justify-between relative overflow-hidden">
+        <div className={`${activeTab === 'signup' ? 'hidden' : 'lg:col-span-5'} bg-gradient-to-br from-emerald-950 via-emerald-900 to-teal-950 p-8 sm:p-12 text-white flex flex-col justify-between relative overflow-hidden`}>
           
           <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#34d399_1px,transparent_1px)] [background-size:20px_20px] pointer-events-none"></div>
           <div className="absolute -bottom-24 -left-24 w-80 h-80 bg-emerald-500/20 rounded-full blur-3xl pointer-events-none"></div>
@@ -349,7 +349,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onNavigateHome, onLoginSuc
         </div>
 
         {/* Right Column: Supabase Authentication Form */}
-        <div className="lg:col-span-7 p-8 sm:p-12 flex flex-col justify-between">
+        <div className={`${activeTab === 'signup' ? 'lg:col-span-12' : 'lg:col-span-7'} p-8 sm:p-12 flex flex-col justify-between`}>
           
           <div>
             {/* Tab Navigation: Iniciar Sessão vs Criar Conta */}
