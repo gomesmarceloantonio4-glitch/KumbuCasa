@@ -287,6 +287,21 @@ export const Header: React.FC<HeaderProps> = ({
             </button>
           </div>
 
+          {!user && currentView === 'home' && (
+            <div className="md:hidden pb-3">
+              <button
+                onClick={() => {
+                  setCurrentView('login');
+                  setMobileMenuOpen(false);
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+                className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-sm font-bold shadow-sm transition-colors"
+              >
+                <User className="w-4 h-4" />
+                <span>Entrar / Criar conta</span>
+              </button>
+            </div>
+          )}
         </div>
       </div>
 
