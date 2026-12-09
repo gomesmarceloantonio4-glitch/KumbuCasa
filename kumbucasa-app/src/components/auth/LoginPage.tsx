@@ -17,9 +17,6 @@ import {
   KeyRound, 
   UserCheck, 
   Home,
-  Check,
-  Zap,
-  Droplets,
   LogOut,
   Sparkles
 } from 'lucide-react';
@@ -272,65 +269,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onNavigateHome, onLoginSuc
           <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#34d399_1px,transparent_1px)] [background-size:20px_20px] pointer-events-none"></div>
           <div className="absolute -bottom-24 -left-24 w-80 h-80 bg-emerald-500/20 rounded-full blur-3xl pointer-events-none"></div>
 
-          {activeTab === 'signin' && (
-          <div className="relative z-10 space-y-6">
-            
-            {/* Logo */}
-            <div 
-              onClick={onNavigateHome}
-              className="inline-flex items-center gap-3 cursor-pointer group"
-            >
-              <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-emerald-800 to-teal-800 flex items-center justify-center text-emerald-300 shadow-md border border-emerald-600/30 group-hover:scale-105 transition-transform">
-                <Building2 className="w-7 h-7" />
-              </div>
-              <div>
-                <span className="text-2xl font-black font-serif text-white tracking-tight flex items-center gap-1">
-                  Kumbu<span className="text-emerald-400 font-sans font-bold">Casa</span>
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-300 bg-emerald-900/80 px-1.5 py-0.5 rounded-sm ml-1 border border-emerald-700/60">
-                    AO
-                  </span>
-                </span>
-                <span className="text-[10px] uppercase font-semibold text-emerald-200/70 tracking-widest block -mt-1">
-                  Portal Imobiliário Oficial
-                </span>
-              </div>
-            </div>
-
-            {/* Title & Description */}
-            <div className="pt-4 space-y-2">
-              <h1 className="text-2xl sm:text-3xl font-black font-serif leading-tight">
-                Aceda à Maior Rede de Imóveis em Angola
-              </h1>
-              <p className="text-xs sm:text-sm text-emerald-100/80 leading-relaxed font-normal">
-                Compre, venda e arrende imóveis com transparência absoluta. Publique anúncios com fotos de alta qualidade e contacto direto via WhatsApp com clientes reais.
-              </p>
-            </div>
-
-            {/* Highlights List */}
-            <div className="pt-2 space-y-3 text-xs text-emerald-100/90">
-              <div className="flex items-center gap-2.5">
-                <div className="w-5 h-5 rounded-full bg-emerald-800/80 flex items-center justify-center text-emerald-300 shrink-0">
-                  <Check className="w-3 h-3" />
-                </div>
-                <span>Imóveis com IPU e documentação comprovada</span>
-              </div>
-              <div className="flex items-center gap-2.5">
-                <div className="w-5 h-5 rounded-full bg-emerald-800/80 flex items-center justify-center text-emerald-300 shrink-0">
-                  <Droplets className="w-3 h-3" />
-                </div>
-                <span>Filtro de infraestruturas (tanque de água e gerador)</span>
-              </div>
-              <div className="flex items-center gap-2.5">
-                <div className="w-5 h-5 rounded-full bg-emerald-800/80 flex items-center justify-center text-emerald-300 shrink-0">
-                  <Zap className="w-3 h-3" />
-                </div>
-                <span>Contacto direto sem intermediários fictícios</span>
-              </div>
-            </div>
-
-          </div>
-
-          )}
+          {/* O painel lateral mantém apenas o Compromisso Oficial. */}
 
           {/* Founder Quote Card at bottom */}
           <div className="relative z-10 mt-8 pt-6 border-t border-emerald-800/60 bg-emerald-900/50 p-4 rounded-2xl border">
