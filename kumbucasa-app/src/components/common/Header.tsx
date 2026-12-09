@@ -266,42 +266,44 @@ export const Header: React.FC<HeaderProps> = ({
             )}
           </div>
 
-          {/* Mobile burger toggle */}
+          {/* Mobile actions: visitantes veem apenas Entrar; utilizadores autenticados veem o menu */}
           <div className="flex md:hidden items-center gap-2">
-            <button
-              onClick={onOpenFavorites}
-              className="relative p-2 text-zinc-700 hover:text-emerald-800"
-            >
-              <Heart className="w-5 h-5" />
-              {favoritesCount > 0 && (
-                <span className="absolute top-1 right-1 w-3.5 h-3.5 text-[9px] font-bold bg-emerald-600 text-white rounded-full flex items-center justify-center">
-                  {favoritesCount}
-                </span>
-              )}
-            </button>
-            <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 text-zinc-800 hover:text-emerald-800 focus:outline-hidden"
-            >
-              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-            </button>
-          </div>
-
-          {!user && currentView === 'home' && (
-            <div className="md:hidden pb-3">
+            {user ? (
+              <>
+                <button
+                  onClick={onOpenFavorites}
+                  className="relative p-2 text-zinc-700 hover:text-emerald-800 transition-colors"
+                  aria-label="Meus favoritos"
+                >
+                  <Heart className="w-5 h-5" />
+                  {favoritesCount > 0 && (
+                    <span className="absolute top-1 right-1 w-3.5 h-3.5 text-[9px] font-bold bg-emerald-600 text-white rounded-full flex items-center justify-center">
+                      {favoritesCount}
+                    </span>
+                  )}
+                </button>
+                <button
+                  onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                  className="p-2 text-zinc-800 hover:text-emerald-800 focus:outline-hidden"
+                  aria-label={mobileMenuOpen ? "Fechar menu" : "Abrir menu"}
+                >
+                  {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+                </button>
+              </>
+            ) : (
               <button
                 onClick={() => {
                   setCurrentView('login');
                   setMobileMenuOpen(false);
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 }}
-                className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-sm font-bold shadow-sm transition-colors"
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg border border-emerald-800/35 bg-white text-emerald-900 text-[13px] font-medium tracking-wide hover:bg-emerald-50 hover:border-emerald-800/60 transition-colors"
               >
-                <User className="w-4 h-4" />
-                <span>Entrar / Criar conta</span>
+                <User className="w-3.5 h-3.5" />
+                <span>Entrar</span>
               </button>
-            </div>
-          )}
+            )}
+          </div>
         </div>
       </div>
 
